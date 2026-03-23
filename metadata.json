@@ -1,0 +1,9 @@
+
+{
+  "name": "EcoRenq",
+  "description": "Eco-fəaliyyətlər üçün mobil-first tətbiq. Təmizlə, Paylaş, Qazan!",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ]
+}

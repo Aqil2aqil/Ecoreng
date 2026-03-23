@@ -1,0 +1,1 @@
+// Deleted: App now uses local identity and simple name prompt.

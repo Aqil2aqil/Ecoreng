@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>EcoRenq - Təmizlə, Paylaş, Qazan!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              emerald: {
+                50: '#ecfdf5',
+                100: '#d1fae5',
+                500: '#10b981',
+                600: '#059669',
+                700: '#047857',
+              }
+            },
+            borderRadius: {
+              '4xl': '2rem',
+              '5xl': '3rem',
+            }
+          }
+        }
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+      :root {
+        --eco-primary: #10b981;
+        --eco-secondary: #059669;
+      }
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background-color: #fcfdfd;
+        color: #1e293b;
+        overflow-x: hidden;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .eco-gradient {
+        background: linear-gradient(135deg, var(--eco-primary) 0%, var(--eco-secondary) 100%);
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      .glass-dark {
+        background: rgba(15, 23, 42, 0.8);
+        backdrop-filter: blur(12px);
+      }
+      
+      /* Animations */
+      @keyframes heartPop {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.4); }
+        100% { transform: scale(1); }
+      }
+      .heart-animate { animation: heartPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+      
+      @keyframes pulseGlow {
+        0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+        70% { box-shadow: 0 0 0 15px rgba(16, 185, 129, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+      }
+      .pulse-glow { animation: pulseGlow 2s infinite; }
+
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .fade-in-up { animation: fadeInUp 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards; }
+      
+      .stagger-1 { animation-delay: 0.1s; }
+      .stagger-2 { animation-delay: 0.2s; }
+      .stagger-3 { animation-delay: 0.3s; }
+
+      .custom-scrollbar::-webkit-scrollbar { width: 5px; }
+      .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+      .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+
+      .post-card-shadow {
+        box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.04), 0 5px 20px -5px rgba(0, 0, 0, 0.02);
+      }
+
+      .feed-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      @media (min-width: 1024px) {
+        .feed-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      
+      input:focus + label, input:not(:placeholder-shown) + label {
+        transform: translateY(-1.5rem) scale(0.85);
+        color: var(--eco-primary);
+      }
+      @keyframes pop {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+      }
+      .pop-animate { animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+      
+      .social-icon-hover:hover {
+        transform: translateY(-5px) scale(1.1);
+        color: var(--eco-primary);
+      }
+      @keyframes tiktokBounce {
+        0%, 100% { transform: translateY(0) scale(1); }
+        50% { transform: translateY(-5px) scale(1.1); }
+      }
+      .tiktok-credit-hover:hover {
+        animation: tiktokBounce 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite;
+        color: #ff0050 !important;
+        filter: drop-shadow(2px 0px 0px #00f2ea);
+      }
+    </style>
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "firebase/app": "https://esm.sh/firebase@11.1.0/app",
+    "firebase/database": "https://esm.sh/firebase@11.1.0/database",
+    "firebase/auth": "https://esm.sh/firebase@11.1.0/auth",
+    "@google/genai": "https://esm.sh/@google/genai@1.41.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "firebase/": "https://esm.sh/firebase@^12.9.0/"
+  }
+}
+</script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
